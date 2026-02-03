@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnternet Təhsil Assistantı | TFTİTML</title>
+    <style>
+        :root {
+            --main-blue: #0056b3;
+            --accent-green: #2ecc71;
+            --info-gold: #f39c12;
+            --news-orange: #e67e22;
+            --exam-teal: #1abc9c;
+            --pdf-red: #e74c3c;
+            --music-purple: #9b59b6;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--main-blue);
+        }
+
+        .logo-container img {
+            height: 100px;
+            filter: drop-shadow(2px 4px 5px rgba(0,0,0,0.2));
+        }
+
+        .user-welcome {
+            background: var(--main-blue);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .user-welcome input {
+            padding: 8px; border-radius: 5px; border: none; margin-left: 10px; width: 250px;
+        }
+
+        .nav-buttons {
+            margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; color: white; transition: 0.3s;
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        .main-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9); padding: 25px; border-radius: 15px; text-align: center; cursor: pointer; transition: 0.3s; font-weight: bold; border-bottom: 4px solid var(--main-blue);
+        }
+
+        .card:hover { transform: translateY(-5px); background: white; }
+
+        /* Modal Pəncərələr */
+        .modal {
+            display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 30px; border-radius: 20px; box-shadow: 0 0 50px rgba(0,0,0,0.5); z-index: 1000; width: 85%; max-width: 600px;
+        }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 999;
+        }
+
+        #display-area {
+            background: white; margin-top: 30px; padding: 30px; border-radius: 20px; display: none; border-left: 10px solid var(--main-blue);
+        }
+
+        .extra-tools { margin: 40px 0; display: flex; justify-content: center; gap: 20px; }
+
+        .tool-btn { padding: 15px 30px; border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+
+        .close-btn { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="user-welcome">
+    Ad və Soyadınızı daxil edin: 
+    <input type="text" id="userName" placeholder="Məs: Aslan Dövlətzadə">
+</div>
+
+<header>
+    <div class="logo-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Emblem_of_the_Ministry_of_Education_of_Azerbaijan.svg/800px-Emblem_of_the_Ministry_of_Education_of_Azerbaijan.svg.png" alt="TN Logo">
+    </div>
+    <h1>İnternet Təhsil Assistantı</h1>
+    
+    <div class="nav-buttons">
+        <button class="nav-btn" style="background: var(--info-gold);" onclick="openModal('schoolModal')">🏫 İnternet məktəbi haqqında məlumat</button>
+        <button class="nav-btn" style="background: var(--exam-teal);" onclick="openModal('examModal')">📝 Məktəbdə keçirilmiş sınaqlar və imtahanlar</button>
+        <button class="nav-btn" style="background: var(--news-orange);" onclick="openModal('newsModal')">📰 Cari Xəbərlər</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="main-grid">
+        <div class="card" onclick="showContent('riyaziyyat')">Riyaziyyat</div>
+        <div class="card" onclick="showContent('fizika')">Fizika</div>
+        <div class="card" onclick="showContent('azerbaycan')">Azərbaycan Dili</div>
+        <div class="card" onclick="showContent('kimya')">Kimya</div>
+    </div>
+
+    <div id="display-area">
+        <h2 id="content-title"></h2>
+        <div id="content-body"></div>
+        <hr>
+        <div id="quiz-area"></div>
+    </div>
+
+    <div class="extra-tools">
+        <button class="tool-btn" style="background: var(--pdf-red);" onclick="openModal('pdfModal')">📂 PDF Materiallar</button>
+        <button class="tool-btn" style="background: var(--music-purple);" onclick="openModal('musicModal')">🎵 Təhsil Musiqiləri</button>
+    </div>
+</div>
+
+<div id="overlay" class="modal-overlay" onclick="closeAllModals()"></div>
+
+<div id="schoolModal" class="modal">
+    <h2>Məktəbimiz Haqqında</h2>
+    <p style="white-space: pre-wrap; text-align: left;">
+TFTİTML məktəbi Biləsuvarda yerləşir və respublikanın ən yaxşılarındandır məktəbin hədiyəsi olar bu vebsite sizə içlərinizdə köməklik edəcək.
+
+Məktəb ilə bağlı hər hansısa problem olarsa zəhmət olamasa Mehman Əliyev və ya Fərail Kazımov a yaxınlaşın.
+
+əgər vebsaytla bağlı problem olsa Aslan Dövlətzadəyə yaxınlaşın.
+
+nə yaxşıki bizi seçibsiniz!
+    </p>
+    <button class="close-btn" onclick="closeAllModals()">Bağla</button>
+</div>
+
+<div id="examModal" class="modal">
+    <h2 style="color: var(--exam-teal);">Keçirilmiş Sınaqlar və İmtahanlar</h2>
+    <p>Aşağıda məktəbimizdə keçirilmiş köhnə sınaqların siyahısı verilmişdir:</p>
+    <ul style="text-align: left;">
+        <li>📅 2025 Dekabr - Buraxılış Sınağı (X sinif)</li>
+        <li>📅 2026 Yanvar - Ümumi Sınaq İmtahanı - 1</li>
+        <li>📅 2026 Fevral - Riyaziyyat-Fizika Təmayül İmtahanı</li>
+    </ul>
+    <button class="close-btn" onclick="closeAllModals()">Bağla</button>
+</div>
+
+<div id="pdfModal" class="modal">
+    <h2>📂 PDF Kitabxanası</h2>
+    <p>Sənədlər siyahısı:</p>
+    <ul style="text-align: left;">
+        <li>📄 Azərbaycan dili PDF</li>
+        <li>📄 Riyaziyyat PDF</li>
+        <li>📄 İngilis dili PDF</li>
+    </ul>
+    <button class="close-btn" onclick="closeAllModals()">Bağla</button>
+</div>
+
+<div id="musicModal" class="modal">
+    <h2>🎵 Təhsil Musiqiləri</h2>
+    <audio controls style="width:100%"><source src="" type="audio/mpeg"></audio>
+    <p>Pleyer aktivdir. Musiqi fayllarını bura əlavə edə bilərsiniz.</p>
+    <button class="close-btn" onclick="closeAllModals()">Bağla</button>
+</div>
+
+<div id="newsModal" class="modal">
+    <h2>Məktəb Xəbərləri</h2>
+    <p>Məktəbdə yeni hadisələr və elanlar bura əlavə olunacaq.</p>
+    <button class="close-btn" onclick="closeAllModals()">Bağla</button>
+</div>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeAllModals() {
+        document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        document.getElementById('overlay').style.display = 'none';
+    }
+
+    function showContent(subj) {
+        const name = document.getElementById('userName').value || "Hörmətli şagird";
+        const area = document.getElementById('display-area');
+        area.style.display = 'block';
+        document.getElementById('content-title').innerText = subj.toUpperCase();
+        document.getElementById('content-body').innerHTML = `<h3>Xoş gəldin, ${name}!</h3><p>${subj} dərsi üzrə assistantın sənə kömək etməyə hazırdır.</p>`;
+        window.scrollTo(0, area.offsetTop);
+    }
+</script>
+
+</body>
+</html>
